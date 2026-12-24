@@ -7,8 +7,8 @@ export const MIDIControlEventNames = [
   "Portamento Time",
   "Data Entry",
   "Volume",
-  "Undefined",
   "Balance",
+  "Undefined",
   "Pan", // CC10
   "Expression",
   "Effect Control 1",
