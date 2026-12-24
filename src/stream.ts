@@ -17,7 +17,8 @@ export class Stream {
     } else if (buf instanceof Array) {
       this.buf = new DataView(new Uint8Array(buf).buffer)
     } else if (buf instanceof Uint8Array) {
-      this.buf = new DataView(buf.buffer)
+      // the array can be a part of a larger buffer, as a Buffer of Node.js often is
+      this.buf = new DataView(buf.buffer, buf.byteOffset, buf.byteLength)
     } else {
       throw new Error("not supported type: " + typeof buf)
     }

@@ -6,12 +6,15 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v6
       - name: Setup Node.js for use with actions
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v6
         with:
-          node-version: "12"
+          # the same as in npm-publish.yml, so that a release does not fail later
+          node-version: 24
+          package-manager-cache: false
       - name: npm install, build and test
         run: |
-          npm install
-          npm run test
+          npm ci
+          npm run build
+          npm test

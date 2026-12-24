@@ -30,4 +30,10 @@ describe("Stream", () => {
     const s = new Stream(data)
     assert.equal(s.readInt32(), 1297377380)
   })
+  it("reads an array that is a part of a larger buffer", () => {
+    const { buffer } = new Uint8Array([1, 2, 3, 4, 5])
+    const stream = new Stream(new Uint8Array(buffer, 1, 3))
+    assert.deepStrictEqual(stream.read(3), [2, 3, 4])
+    assert(stream.eof())
+  })
 })
