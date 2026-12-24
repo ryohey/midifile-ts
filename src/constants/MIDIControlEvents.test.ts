@@ -18,6 +18,12 @@ describe("MIDIControlEvent", () => {
     )
   })
 
+  it("should have Balance at CC8", () => {
+    expect(MIDIControlEventNames[MIDIControlEvents.MSB_BALANCE]).toBe(
+      "Balance"
+    )
+  })
+
   it("should have Reverb Level at CC91", () => {
     expect(MIDIControlEventNames[MIDIControlEvents.E1_REVERB_DEPTH]).toBe(
       "Reverb Level"
