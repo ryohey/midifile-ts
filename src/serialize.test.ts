@@ -1,6 +1,6 @@
 import assert from "assert"
 import { deserialize } from "./deserialize"
-import { SmpteOffsetEvent, TrackNameEvent } from "./event"
+import { SequenceNumberEvent, SmpteOffsetEvent, TrackNameEvent } from "./event"
 import { serialize } from "./serialize"
 import { Stream } from "./stream"
 
@@ -47,5 +47,19 @@ describe("serialize", () => {
       const bytes = serialize(e, true)
       const e2 = deserialize(new Stream(bytes), 0, () => {})
       assert.deepStrictEqual(e, e2)
+    }),
+    it("serializes sequenceNumber events", () => {
+      for (const number of [0, 1, 0x0102]) {
+        const e: SequenceNumberEvent = {
+          type: "meta",
+          subtype: "sequenceNumber",
+          deltaTime: 0,
+          number,
+        }
+        const bytes = serialize(e, true)
+        assert.strictEqual(bytes.length, 6)
+        const e2 = deserialize(new Stream(bytes), 0, () => {})
+        assert.deepStrictEqual(e, e2)
+      }
     })
 })

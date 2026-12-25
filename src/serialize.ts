@@ -42,7 +42,7 @@ export function serialize(e: AnyEvent, includeDeltaTime = true) {
       add(subtypeCode) // subtype
       switch (e.subtype) {
         case "sequenceNumber":
-          add(e.number)
+          addNumbers([(e.number >> 8) & 0xff, e.number & 0xff])
           break
         case "text":
           addText(e.text)
