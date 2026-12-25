@@ -71,7 +71,8 @@ export function deserializeSingleEvent(
       const length = stream.readVarInt()
       switch (subtypeByte) {
         case MIDIMetaEvents.sequenceNumber:
-          if (length !== 2)
+          // Older versions of this library wrote the number 0 without content
+          if (length !== 2 && length !== 0)
             throw new Error(
               "Expected length for sequenceNumber event is 2, got " + length
             )
@@ -79,7 +80,7 @@ export function deserializeSingleEvent(
             deltaTime,
             type,
             subtype: "sequenceNumber",
-            number: stream.readInt16(),
+            number: length === 0 ? 0 : stream.readInt16(),
           }
         case MIDIMetaEvents.text:
           return <TextEvent>{
