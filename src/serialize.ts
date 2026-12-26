@@ -23,12 +23,12 @@ export function serialize(e: AnyEvent, includeDeltaTime = true) {
   }
 
   function addNumbers(list: number[]) {
-    add(list.length)
+    add(toVLQ(list.length))
     list.forEach((v) => add(v))
   }
 
   function addText(text: string) {
-    add(text.length)
+    add(toVLQ(text.length))
     add(toCharCodes(text))
   }
 
