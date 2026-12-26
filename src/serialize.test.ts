@@ -1,6 +1,11 @@
 import assert from "assert"
 import { deserialize } from "./deserialize"
-import { SequenceNumberEvent, SmpteOffsetEvent, TrackNameEvent } from "./event"
+import {
+  AnyEvent,
+  SequenceNumberEvent,
+  SmpteOffsetEvent,
+  TrackNameEvent,
+} from "./event"
 import { serialize } from "./serialize"
 import { Stream } from "./stream"
 
@@ -60,6 +65,27 @@ describe("serialize", () => {
         assert.strictEqual(bytes.length, 6)
         const e2 = deserialize(new Stream(bytes), 0, () => {})
         assert.deepStrictEqual(e, e2)
+      }
+    }),
+    it("serializes content of 128 bytes or more", () => {
+      for (const length of [127, 128, 20000]) {
+        const data = new Array(length).fill(1)
+        const events: AnyEvent[] = [
+          {
+            type: "meta",
+            subtype: "text",
+            deltaTime: 0,
+            text: "a".repeat(length),
+          },
+          { type: "meta", subtype: "sequencerSpecific", deltaTime: 0, data },
+          { type: "sysEx", deltaTime: 0, data },
+          { type: "dividedSysEx", deltaTime: 0, data },
+        ]
+        for (const e of events) {
+          const stream = new Stream(serialize(e, true))
+          assert.deepStrictEqual(deserialize(stream, 0, () => {}), e)
+          assert.ok(stream.eof())
+        }
       }
     })
 })
